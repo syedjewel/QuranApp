@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quran App For Kids 🌟</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📖 Quran App For Kids</h1>
+                <p>Learn Quran with Bangla Translation</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Surah Selection -->
+            <section class="surah-selector">
+                <h2>Select a Chapter (Surah)</h2>
+                <div class="surah-grid" id="surahGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Verse Display -->
+            <section class="verse-section" id="verseSection" style="display: none;">
+                <div class="verse-header">
+                    <button class="back-btn" onclick="backToSurahs()">← Back</button>
+                    <div class="verse-info">
+                        <h2 id="surahName"></h2>
+                        <p id="surahMeaning"></p>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <button class="toggle-btn" onclick="toggleTranslation()">
+                        🌐 Show/Hide Translation
+                    </button>
+                    <button class="text-size-btn" onclick="increaseTextSize()">
+                        A+ Bigger
+                    </button>
+                    <button class="text-size-btn" onclick="decreaseTextSize()">
+                        A- Smaller
+                    </button>
+                </div>
+
+                <!-- Verses -->
+                <div class="verses-container" id="versesContainer">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Navigation -->
+                <div class="verse-navigation">
+                    <button class="nav-btn" onclick="previousVerse()" id="prevBtn">← Previous</button>
+                    <span id="verseCounter"></span>
+                    <button class="nav-btn" onclick="nextVerse()" id="nextBtn">Next →</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🌙 Learn Quran with Fun! 🎨</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
