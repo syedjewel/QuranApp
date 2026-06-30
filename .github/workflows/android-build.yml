@@ -35,6 +35,9 @@ jobs:
       - name: Set gradlew executable
         run: chmod +x android/gradlew
 
+      - name: Check gradlew permissions
+        run: ls -l android/gradlew
+
       - name: Run Android build
         working-directory: android
         run: ./gradlew assembleDebug
