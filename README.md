@@ -49,6 +49,19 @@ When you push to `main` or `mobile-wrapper`, the workflow will:
 
 You can download the generated APK from the workflow run.
 
+## Build iOS in GitHub Actions
+
+A GitHub Actions workflow is included at `.github/workflows/ios-build.yml`.
+When you push to `main` or `mobile-wrapper`, the workflow will:
+
+1. install npm dependencies
+2. build the web assets
+3. sync Capacitor iOS
+4. run Xcode build for the simulator
+5. upload `ios-build/Build/Products/Debug-iphonesimulator/App.app` as an artifact
+
+You can download the generated `.app` bundle from the workflow run.
+
 ## Run the APK online with Appetize.io
 
 1. Go to `https://appetize.io`
