@@ -4,20 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quran App For Kids 🌟</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-enhanced.css">
+    <script>
+        // Font loading debug
+        console.log('📖 Loading Quran App...');
+        console.log('🔤 Font system initialized');
+        console.log('  ✅ TajweedFont (local) - Primary Arabic font');
+    </script>
 </head>
 <body>
     <div class="container">
         <!-- Header -->
         <header class="header">
             <div class="header-content">
-                <h1>📖 Quran App For Kids</h1>
+                <div class="header-top">
+                    <button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+                    <h1>📖 Quran App For Kids</h1>
+                    <div class="header-icons">
+                        <button class="icon-btn" onclick="toggleSettings()" title="Settings">⚙️</button>
+                        <button class="icon-btn" onclick="showStorageInfo()" title="Storage">💾</button>
+                    </div>
+                </div>
                 <p>Learn Quran with Bangla Translation</p>
+            </div>
+            <div class="mode-selector">
+                <button class="mode-btn active" onclick="switchMode('dashboard')">📊 Dashboard</button>
+                <button class="mode-btn" onclick="switchMode('kidsread')">🎨 Kids</button>
+                <button class="mode-btn" onclick="switchMode('autoslide')">🎬 Auto-Slide</button>
+                <button class="mode-btn" onclick="switchMode('quiz')">🧩 Quiz</button>
             </div>
         </header>
 
+        <!-- Sidebar Menu -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Menu</h3>
+                <button class="close-btn" onclick="toggleSidebar()">✕</button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" onclick="switchMode('dashboard'); toggleSidebar()" class="nav-item">📊 Dashboard</a>
+                <a href="#" onclick="switchMode('kidsread'); toggleSidebar()" class="nav-item">🎨 Kids Reading</a>
+                <a href="#" onclick="switchMode('autoslide'); toggleSidebar()" class="nav-item">🎬 Auto-Slide Reading</a>
+                <a href="#" onclick="switchMode('fluent'); toggleSidebar()" class="nav-item">🌊 Fluent Reading</a>
+                <a href="#" onclick="switchMode('quiz'); toggleSidebar()" class="nav-item">🧩 Kids Quiz</a>
+                <a href="#" onclick="switchMode('data'); toggleSidebar()" class="nav-item">⬇️ Manage Data</a>
+                <hr class="sidebar-divider">
+                <a href="#" onclick="showMyStats(); toggleSidebar()" class="nav-item">📈 My Stats</a>
+                <a href="#" onclick="toggleSettings(); toggleSidebar()" class="nav-item">⚙️ Settings</a>
+                <a href="#" onclick="showAbout()" class="nav-item">ℹ️ About</a>
+            </nav>
+        </aside>
+
         <!-- Main Content -->
         <main class="main-content">
+            <!-- Normal Mode -->
+            <div id="normalMode">
             <!-- Surah Selection -->
             <section class="surah-selector">
                 <h2>Select a Chapter (Surah)</h2>
@@ -61,15 +102,642 @@
                     <button class="nav-btn" onclick="nextVerse()" id="nextBtn">Next →</button>
                 </div>
             </section>
+            </div>
+
+            <!-- Fluent Reading Mode -->
+            <div id="fluentMode" style="display: none;">
+                <!-- Fluent Surah Selection -->
+                <section class="surah-selector">
+                    <h2>Select a Chapter for Fluent Reading</h2>
+                    <div class="surah-grid" id="fluentSurahGrid">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Fluent Reading Display -->
+                <section class="fluent-reading-section" id="fluentReadingSection" style="display: none;">
+                    <div class="fluent-header">
+                        <button class="back-btn" onclick="backToFluentSurahs()">← Back</button>
+                        <div class="fluent-info">
+                            <h2 id="fluentSurahName"></h2>
+                        </div>
+                    </div>
+
+                    <!-- Reading Controls -->
+                    <div class="fluent-controls">
+                        <button class="fluent-btn" id="startReadBtn" onclick="startFluentReading()">
+                            ▶ Start Reading
+                        </button>
+                        <button class="fluent-btn pause-btn hidden" id="pauseReadBtn" onclick="pauseFluentReading()">
+                            ⏸ Pause
+                        </button>
+                        <button class="fluent-btn" onclick="stopFluentReading()">
+                            ⏹ Stop
+                        </button>
+                        <div class="speed-control">
+                            <label>Word Speed:</label>
+                            <input type="range" id="speedSlider" min="300" max="2000" value="1000" step="100" onchange="changeSpeed()">
+                            <span id="speedValue" class="speed-value">Normal</span>
+                        </div>
+                    </div>
+
+                    <!-- Main Reading Area -->
+                    <div class="fluent-reading-area">
+                        <div class="fluent-arabic-display" id="fluentArabicDisplay">
+                            📖 Words will appear here...
+                        </div>
+                        <div class="fluent-word-info">
+                            <p id="fluentWordPosition">Verse 1 of 1</p>
+                        </div>
+                        <div class="fluent-translation" id="fluentTranslation">
+                            
+                        </div>
+                    </div>
+
+                    <!-- Verse Navigation for Fluent Mode -->
+                    <div class="fluent-navigation">
+                        <button class="nav-btn" onclick="previousFluentVerse()">← Previous Verse</button>
+                        <span id="fluentVerseCounter"></span>
+                        <button class="nav-btn" onclick="nextFluentVerse()">Next Verse →</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Kids Reading Mode - Attractive Word-by-Word Learning -->
+            <div id="kidsReadingMode" style="display: none;">
+                <div class="kids-reading-container">
+                    <!-- Header with Surah Info -->
+                    <div id="kidsCurrentSurah" class="kids-surah-header">
+                        <h2>📖 Select a Chapter</h2>
+                        <p class="surah-meaning">Choose a chapter and begin learning!</p>
+                    </div>
+
+                    <!-- Surah Dropdown Selector -->
+                    <div class="surah-selector-container">
+                        <label for="kidsSurahSelect">📚 Select a Chapter:</label>
+                        <select id="kidsSurahSelect">
+                            <!-- Populated by JavaScript -->
+                        </select>
+                    </div>
+
+                    <!-- Info Message -->
+                    <div class="kids-info-box">
+                        <div class="kids-info-icon">ℹ️</div>
+                        <div class="kids-info-text">
+                            <strong>Special for Kids:</strong> Each word will appear one by one. Click "Start" and learn the Quran slowly!
+                        </div>
+                    </div>
+
+                    <!-- Verse Display Area -->
+                    <div id="kidsVerseDisplay" class="kids-verse-display">
+                        <div class="kids-verse-container">
+                            <div class="kids-verse-number">Verse: 1</div>
+                            <div class="kids-arabic-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                            <div class="kids-bangla-text">আল্লাহর নামে যা অত্যন্ত করুণাময় ও অসীম দয়ালু</div>
+                        </div>
+                    </div>
+
+                    <!-- Word Display - Main Feature -->
+                    <div id="kidsWordDisplay" class="kids-word-display">
+                        <div class="kids-info-text" style="text-align: center; width: 100%;">
+                            Select a chapter and click the "Start" button
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="kids-progress-section">
+                        <div class="progress-label">📊 Verse Progress:</div>
+                        <div class="kids-progress-bar">
+                            <div id="kidsProgressBar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Control Buttons -->
+                    <div class="kids-controls">
+                        <button class="kids-control-btn" id="kidsPlayBtn">
+                            ▶️ Start
+                        </button>
+                        <button class="kids-control-btn" id="kidsPauseBtn" disabled>
+                            ⏸️ Pause
+                        </button>
+                        <button class="kids-control-btn" id="kidsPrevBtn">
+                            ◀️ Previous Verse
+                        </button>
+                        <button class="kids-control-btn" id="kidsNextBtn">
+                            Next Verse ▶
+                        </button>
+                        <button class="kids-control-btn" id="kidsSpeedBtn">
+                            ⏱️ Normal
+                        </button>
+                        <button class="kids-control-btn" id="kidsFontIncreaseBtn" onclick="increaseFontSize()">
+                            A+ Bigger
+                        </button>
+                        <button class="kids-control-btn" id="kidsFontDecreaseBtn" onclick="decreaseFontSize()">
+                            A- Smaller
+                        </button>
+                        <button class="kids-control-btn" id="kidsPrevSurahBtn">
+                            📖 Previous Chapter
+                        </button>
+                        <button class="kids-control-btn" id="kidsNextSurahBtn">
+                            Next Chapter 📖
+                        </button>
+                        <button class="kids-control-btn" id="kidsFullscreenBtn" onclick="toggleKidsFullscreen()" title="Fullscreen">
+                            🖥️ Fullscreen
+                        </button>
+                    </div>
+
+                    <!-- Audio Controls -->
+                    <div class="kids-audio-section">
+                        <div class="audio-header">
+                            🔊 Quran Audio - Listen and Learn!
+                        </div>
+                        <div class="audio-controls">
+                            <select id="reciterSelect" class="reciter-select" onchange="changeReciter()">
+                                <option value="ar.alafasy">Al-Afasy</option>
+                                <option value="ar.abdulsamad">Abdulsamad</option>
+                                <option value="ar.abdurrahman">Abdurrahman</option>
+                            </select>
+                            <button class="kids-control-btn" id="playAudioBtn" onclick="playAudio()">
+                                🎵 Listen
+                            </button>
+                            <button class="kids-control-btn" id="stopAudioBtn" onclick="stopAudio()" disabled>
+                                ⏹️ Stop
+                            </button>
+                        </div>
+                        <audio id="quranAudio" style="width: 100%; margin-top: 10px;"></audio>
+                    </div>
+
+                    <!-- Tips and Tricks -->
+                    <div class="kids-info-box" style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-left-color: #ff9800;">
+                        <div class="kids-info-icon">💡</div>
+                        <div class="kids-info-text">
+                            <strong style="color: #ff6f00;">Tips:</strong> Change your speed using the "Normal" button. Start slow and gradually increase speed.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kids Quiz Mode -->
+            <div id="quizMode" style="display: none;">
+                <div class="kids-quiz-container">
+                    <!-- Quiz Instructions -->
+                    <div class="quiz-instructions">
+                        <h2>🎮 Kids Quiz - Have Fun and Learn!</h2>
+                        <p>Find the correct answer to each question and earn points!</p>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div class="kids-quiz-section" id="kidsQuizSection">
+                        <!-- Question Display -->
+                        <div class="kids-quiz-question">
+                            <div class="quiz-progress-bar">
+                                <div id="quizProgressFill" class="quiz-progress-fill"></div>
+                            </div>
+                            <p class="quiz-question-number" id="quizQuestionNumber">Question 1 / 5</p>
+                            
+                            <div class="quiz-question-box">
+                                <h3 id="kidsQuizQuestion">Question will appear here...</h3>
+                            </div>
+
+                            <!-- Options (Multiple Choice) -->
+                            <div class="kids-quiz-options">
+                                <button class="quiz-option-btn" onclick="selectQuizOption(0)">
+                                    <span class="option-label">A</span>
+                                    <span class="option-text" id="quizOption0">Option 1</span>
+                                </button>
+                                <button class="quiz-option-btn" onclick="selectQuizOption(1)">
+                                    <span class="option-label">B</span>
+                                    <span class="option-text" id="quizOption1">Option 2</span>
+                                </button>
+                                <button class="quiz-option-btn" onclick="selectQuizOption(2)">
+                                    <span class="option-label">C</span>
+                                    <span class="option-text" id="quizOption2">Option 3</span>
+                                </button>
+                                <button class="quiz-option-btn" onclick="selectQuizOption(3)">
+                                    <span class="option-label">D</span>
+                                    <span class="option-text" id="quizOption3">Option 4</span>
+                                </button>
+                            </div>
+
+                            <!-- Feedback -->
+                            <div id="quizFeedback" class="quiz-feedback hidden">
+                                <p id="quizFeedbackText"></p>
+                            </div>
+
+                            <!-- Navigation -->
+                            <div class="kids-quiz-controls">
+                                <button class="kids-control-btn" id="quizPrevBtn" onclick="previousQuizQuestion()" disabled>
+                                    ◀️ Previous Question
+                                </button>
+                                <button class="kids-control-btn" id="quizNextBtn" onclick="nextQuizQuestion()" disabled>
+                                    Next Question ▶️
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Score Display -->
+                        <div class="kids-quiz-score hidden" id="kidsQuizScore">
+                            <h2 id="quizScoreTitle">🎉 Excellent! 🎉</h2>
+                            <div class="score-display">
+                                <div class="big-score">
+                                    <span id="quizFinalScore">0</span> / <span id="quizTotalQuestions">5</span>
+                                </div>
+                                <p id="quizScoreMessage">Correct answers!</p>
+                                <p id="quizPointsEarned">⭐ +0 Points!</p>
+                            </div>
+                            <button class="kids-control-btn" onclick="restartKidsQuiz()">
+                                🔄 Play Again
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auto-Slide Reading Mode -->
+            <div id="autoSlideMode" style="display: none;">
+                <div class="auto-slide-container">
+                    <!-- Header -->
+                    <div class="auto-slide-header">
+                        <h2>📖 Automatic Ayat Slide</h2>
+                        <p>Just read... Ayat will come automatically!</p>
+                    </div>
+
+                    <!-- Surah Selector -->
+                    <div class="auto-slide-controls-top">
+                        <label for="autoSlideSurahSelect">📚 Select Chapter:</label>
+                        <select id="autoSlideSurahSelect">
+                            <!-- Populated by JavaScript -->
+                        </select>
+                    </div>
+
+                    <!-- Main Display Area -->
+                    <div class="auto-slide-display-area">
+                        <div class="auto-slide-verse-container">
+                            <div class="auto-slide-verse-number" id="autoSlideVerseNum">আয়াত: 1</div>
+                            <div class="auto-slide-arabic-text" id="autoSlideArabicText">
+                                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                            </div>
+                            <div class="auto-slide-bangla-text" id="autoSlideBanglaText">
+                                আল্লাহর নামে যা অত্যন্ত করুণাময় ও অসীম দয়ালু
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Controls -->
+                    <div class="auto-slide-controls">
+                        <div class="auto-slide-button-group">
+                            <button class="auto-slide-btn" id="autoSlidePlayBtn" onclick="toggleAutoSlide()">
+                                ▶️ Start Sliding
+                            </button>
+                            <button class="auto-slide-btn pause-btn hidden" id="autoSlidePauseBtn" onclick="pauseAutoSlide()">
+                                ⏸️ Pause
+                            </button>
+                            <button class="auto-slide-btn" id="autoSlideTranslationToggleBtn" onclick="toggleAutoSlideTranslation()" title="Hide/Show Translation">
+                                🌐 Translation
+                            </button>
+                            <button class="auto-slide-btn" id="autoSlideFullscreenBtn" onclick="toggleAutoSlideFullscreen()" title="Fullscreen">
+                                🖥️ Fullscreen
+                            </button>
+                        </div>
+
+                        <div class="auto-slide-timer-control">
+                            <label for="autoSlideTimerSelect">⏱️ Timing:</label>
+                            <select id="autoSlideTimerSelect" onchange="changeAutoSlideTimer()">
+                                <option value="2000">2 seconds</option>
+                                <option value="3000" selected>3 seconds</option>
+                                <option value="4000">4 seconds</option>
+                                <option value="5000">5 seconds</option>
+                                <option value="6000">6 seconds</option>
+                            </select>
+                        </div>
+
+                        <div class="auto-slide-nav-buttons">
+                            <button class="auto-slide-btn" onclick="autoSlidePrevious()">
+                                ◀️ Previous
+                            </button>
+                            <button class="auto-slide-btn" onclick="autoSlideNext()">
+                                Next ▶️
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Status Info -->
+                    <div class="auto-slide-info">
+                        <p id="autoSlideStatus">Press Start to begin reading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Mode -->
+            <div id="dashboardMode" style="display: none;">
+                <!-- Profile Section -->
+                <section class="dashboard-section">
+                    <div class="profile-card">
+                        <div class="profile-avatar" onclick="changeAvatar()">🧕</div>
+                        <div class="profile-info">
+                            <h2 id="userName">Zairah</h2>
+                            <p id="userLevel" class="level-badge">Beginner</p>
+                        </div>
+                        <button class="edit-btn" onclick="changeName()">✏️ Edit Name</button>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="totalPoints">0</span>
+                                <span class="stat-label">Total Points</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🧠</div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="memorizedCount">0</span>
+                                <span class="stat-label">Ayat Translation</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📖</div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="readCount">0</span>
+                                <span class="stat-label">Read Today</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔥</div>
+                            <div class="stat-content">
+                                <span class="stat-value" id="streak">0</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Achievements Section -->
+                <section class="dashboard-section">
+                    <h3>🏆 Achievements</h3>
+                    <div class="achievements-grid" id="achievementsGrid">
+                        <!-- Achievements will be populated -->
+                    </div>
+                </section>
+
+                <!-- Challenges Section -->
+                <section class="dashboard-section">
+                    <h3>🎯 Daily Challenges</h3>
+                    <div class="challenges-list" id="challengesList">
+                        <!-- Challenges will be populated -->
+                    </div>
+                </section>
+
+                <!-- Progress Tree -->
+                <section class="dashboard-section">
+                    <h3>🌳 Your Progress Tree</h3>
+                    <div class="progress-tree">
+                        <div class="tree-node">
+                            <div class="tree-progress">
+                                <div class="tree-bar">
+                                    <div class="tree-fill" id="treeFill" style="width: 0%"></div>
+                                </div>
+                                <span id="treePercent">0% Complete</span>
+                            </div>
+                            <div class="tree-emoji" id="treeEmoji">🌱</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Data Management Mode -->
+            <div id="dataMode" style="display: none;">
+                <section class="data-section">
+                    <h2>📊 Manage Your Data</h2>
+                    
+                    <!-- Download Status -->
+                    <div class="data-card">
+                        <div class="card-header">
+                            <h3>⬇️ Download Quran Data</h3>
+                            <span class="status-badge" id="dataStatus">Not Downloaded</span>
+                        </div>
+                        
+                        <div class="data-info">
+                            <p>Complete offline Quran data for fast, uninterrupted learning!</p>
+                            <div class="info-items">
+                                <div class="info-item">
+                                    <span>Status:</span>
+                                    <strong id="statusText">Ready to download</strong>
+                                </div>
+                                <div class="info-item">
+                                    <span>Storage Used:</span>
+                                    <strong id="storageUsed">0 KB</strong>
+                                </div>
+                                <div class="info-item">
+                                    <span>Last Update:</span>
+                                    <strong id="lastUpdate">Never</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Download Progress -->
+                        <div id="downloadProgress" class="download-progress hidden">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="downloadFill" style="width: 0%"></div>
+                            </div>
+                            <p id="downloadMessage">Starting download...</p>
+                            <span id="downloadPercent">0%</span>
+                        </div>
+
+                        <!-- Download Buttons -->
+                        <div class="data-actions">
+                            <button class="btn-primary" id="downloadBtn" onclick="downloadQuranData()">
+                                ⬇️ Download Data
+                            </button>
+                            <button class="btn-secondary" id="clearBtn" onclick="clearData()" style="display: none;">
+                                🗑️ Clear Data
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Storage Information -->
+                    <div class="data-card">
+                        <h3>💾 Storage Information</h3>
+                        <div class="storage-info">
+                            <div class="storage-item">
+                                <span class="storage-label">Total Storage Used:</span>
+                                <span class="storage-value" id="totalStorage">0 MB</span>
+                            </div>
+                            <div class="storage-item">
+                                <span class="storage-label">Available Space:</span>
+                                <span class="storage-value" id="availableSpace">Unlimited (Browser)</span>
+                            </div>
+                            <div class="storage-bar">
+                                <div class="storage-fill" id="storageFill" style="width: 0%"></div>
+                            </div>
+                            <p class="storage-note">📱 Data is stored locally on your device</p>
+                        </div>
+                    </div>
+
+                    <!-- Tips Section -->
+                    <div class="tips-card">
+                        <h3>💡 Tips</h3>
+                        <ul class="tips-list">
+                            <li>✅ Download data when you have WiFi connection</li>
+                            <li>✅ You can use the app offline after downloading</li>
+                            <li>✅ Your progress is saved automatically</li>
+                            <li>✅ Clear data to free up device storage</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
         </main>
 
         <!-- Footer -->
         <footer class="footer">
-            <p>🌙 Learn Quran with Fun! 🎨</p>
+            <p>🌙 Learn Quran with Fun! 🎨 | Made with ❤️ for Kids</p>
         </footer>
     </div>
 
-    <script src="data.js"></script>
-    <script src="app.js"></script>
+    <!-- Settings Modal -->
+    <div class="modal hidden" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="modal-close" onclick="toggleSettings()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label>🎨 Theme:</label>
+                    <select class="select-input" onchange="changeSetting('theme', this.value)">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="colorful">Colorful</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>🔊 Sound:</label>
+                    <select class="select-input" onchange="changeSetting('sound', this.value)">
+                        <option value="on">On</option>
+                        <option value="off">Off</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>📝 Text Size:</label>
+                    <select class="select-input" onchange="changeSetting('textSize', this.value)">
+                        <option value="small">Small</option>
+                        <option value="medium">Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="toggleSettings()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Modal -->
+    <div class="modal hidden" id="statsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📈 My Statistics</h2>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="statsContent">
+                    <!-- Stats will be populated -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal hidden" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>ℹ️ About This App</h2>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="about-content">
+                    <h3>📖 Quran App For Kids</h3>
+                    <p>A fun and interactive way to learn Quran with Bangla translation.</p>
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        <li>📖 Read all chapters with translation</li>
+                        <li>🎵 Fluent word-by-word reading</li>
+                        <li>🧩 Multiple quiz types</li>
+                        <li>🏆 Achievements & rewards</li>
+                        <li>📊 Track your progress</li>
+                    </ul>
+                    <p><strong>Version:</strong> 2.0</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="quran-loader.js"></script>
+    <script src="quran-integration.js"></script>
+    <script src="surah-names-bangla.js"></script>
+    <script src="direct-data-loader.js"></script>
+    <script src="dataset-manager.js"></script>
+    <script src="storage-manager.js"></script>
+    <script src="quiz-manager.js"></script>
+    <script src="kids-reader.js"></script>
+    <script src="auto-slide.js"></script>
+    <script src="app-enhanced.js"></script>
+    
+    <script>
+        // Initialize the app when DOM is ready
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('🚀 Initializing Quran App...');
+            console.log('🔤 Arabic font (TajweedFont) ready');
+            
+            // Load saved font size preference
+            const savedFontSize = localStorage.getItem('fontSizeMultiplier');
+            if (savedFontSize) {
+                fontSizeMultiplier = parseFloat(savedFontSize);
+            }
+            
+            // Always set profile to new defaults (Zairah, girl with hijab emoji)
+            localStorage.setItem('userProfile', JSON.stringify({
+                name: 'Zairah',
+                avatar: '🧕',
+                points: 0,
+                level: 'Beginner',
+                streak: 0,
+                memorized: 0,
+                readToday: 0
+            }));
+            
+            // Initialize the Kids Reader Manager
+            try {
+                kidsReader = new KidsReaderManager();
+                console.log('✅ Kids Reader Manager initialized');
+            } catch (error) {
+                console.warn('⚠️ Kids Reader Manager initialization warning:', error);
+            }
+            
+            // Initialize the main app - AWAIT the async function
+            if (typeof initApp === 'function') {
+                await initApp();
+                console.log('✅ App initialized with font system ready');
+            } else {
+                console.error('❌ initApp function not found');
+            }
+        });
+        
+        // Also support older browsers that might not fire DOMContentLoaded properly
+        window.addEventListener('load', function() {
+            if (!kidsReader && typeof KidsReaderManager !== 'undefined') {
+                kidsReader = new KidsReaderManager();
+            }
+            console.log('✅ Page fully loaded and ready');
+        });
+    </script>
 </body>
 </html>

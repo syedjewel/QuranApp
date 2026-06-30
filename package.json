@@ -1,0 +1,23 @@
+{
+  "name": "quranapp",
+  "version": "1.0.0",
+  "main": "app-enhanced.js",
+  "scripts": {
+    "build:web": "node scripts/copy-web.js",
+    "cap:copy": "npm run build:web && npx cap copy",
+    "cap:sync": "npm run build:web && npx cap sync",
+    "cap:open:android": "npm run cap:copy && npx cap open android",
+    "cap:open:ios": "npm run cap:copy && npx cap open ios",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/cli": "^7.6.7",
+    "@capacitor/core": "^8.4.1",
+    "@capacitor/ios": "^8.4.1"
+  }
+}
