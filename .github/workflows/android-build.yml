@@ -39,8 +39,9 @@ jobs:
         run: ls -l android/gradlew
 
       - name: Run Android build
-        working-directory: android
-        run: ./gradlew assembleDebug
+        run: |
+          chmod +x android/gradlew
+          bash android/gradlew assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
