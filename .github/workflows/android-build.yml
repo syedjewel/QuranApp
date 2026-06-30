@@ -32,6 +32,9 @@ jobs:
       - name: Sync Capacitor Android
         run: npx cap sync android
 
+      - name: Set gradlew executable
+        run: chmod +x android/gradlew
+
       - name: Run Android build
         working-directory: android
         run: ./gradlew assembleDebug
