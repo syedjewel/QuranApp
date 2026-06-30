@@ -36,6 +36,27 @@ npm run cap:open:android
 npm run cap:open:ios
 ```
 
+## Build Android in GitHub Actions
+
+A GitHub Actions workflow is included at `.github/workflows/android-build.yml`.
+When you push to `main` or `mobile-wrapper`, the workflow will:
+
+1. install npm dependencies
+2. build the web assets
+3. sync Capacitor Android
+4. run `./gradlew assembleDebug`
+5. upload `android/app/build/outputs/apk/debug/app-debug.apk` as an artifact
+
+You can download the generated APK from the workflow run.
+
+## Run the APK online with Appetize.io
+
+1. Go to `https://appetize.io`
+2. Upload the generated `app-debug.apk`
+3. Run the app in your browser
+
+If you need iOS build support, use a macOS cloud builder such as Codemagic or Bitrise.
+
 ## Notes
 
 - The web assets are copied from the repository into `build/` by `scripts/copy-web.js`.
