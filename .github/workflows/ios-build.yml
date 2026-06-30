@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - mobile-wrapper
+  workflow_dispatch:
 
 jobs:
   build:
